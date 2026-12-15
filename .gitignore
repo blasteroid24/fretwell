@@ -1,0 +1,18 @@
+# dependencies and build output
+node_modules
+dist
+.vite
+
+# made by the Blender scripts, large, and easy to remake
+blender/guitar_raw.glb
+blender/renders
+*.blend1
+
+# local only
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+.playwright-mcp

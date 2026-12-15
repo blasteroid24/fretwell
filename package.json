@@ -1,0 +1,23 @@
+{
+  "name": "fretwell-guitars",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/milonga": "^5.3.1",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  },
+  "packageManager": "pnpm@10.33.3"
+}

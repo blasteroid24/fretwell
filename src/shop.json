@@ -1,0 +1,14 @@
+{
+  "name": "Fretwell",
+  "fullName": "Fretwell Acoustic Guitars",
+  "phone": "+1 (555) 014-0182",
+  "phoneLink": "+15550140182",
+  "whatsapp": "15550140182",
+  "email": "hello@fretwell.example",
+  "street": "14 Linden Lane",
+  "area": "Old Town",
+  "weekdays": "11 to 7",
+  "saturday": "10 to 7",
+  "sunday": "12 to 5",
+  "closed": "Monday"
+}

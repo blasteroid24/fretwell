@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{shop.fullName}}</title>
+  <meta name="description" content="A small shop full of acoustic guitars. Come in, sit down and play everything. Setups, repairs and honest advice.">
+  <meta name="theme-color" content="#efc983">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/models/guitar.glb" as="fetch" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="mark" href="./">{{shop.name}}</a>
+    <nav aria-label="Main">
+      <a class="wide" href="#shapes">Guitars</a>
+      <a class="wide" href="#workshop">Workshop</a>
+      <a href="./know-your-guitar.html">Know your guitar</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="story" id="story">
+      <div class="scene" aria-hidden="true">
+        <canvas id="guitar"></canvas>
+        <p class="tuning" id="tuning"><span>Tuning up</span><i></i></p>
+      </div>
+      <div class="panels">
+        <section class="panel">
+          <div>
+            <h1>Find the one you can’t put down</h1>
+            <p>{{shop.name}} is a small shop with a lot of acoustic guitars, six good stools and no hurry. Come in, sit down, play everything.</p>
+            <p class="go"><a class="btn" href="#visit">Plan a visit</a><a class="link" href="./know-your-guitar.html">Get to know your guitar</a></p>
+          </div>
+        </section>
+        <section class="panel right">
+          <div>
+            <h2>Wood, wire and a little air</h2>
+            <p>No amp, no cables. You pluck a string, the spruce top starts to tremble, and the box underneath turns that into something that fills the room.</p>
+          </div>
+        </section>
+        <section class="panel">
+          <div>
+            <h2>The side nobody looks at</h2>
+            <p>Rosewood behind gives a deep, ringing low end. Mahogany is drier and woodier. We’ll put one of each in your hands and let your ears decide.</p>
+          </div>
+        </section>
+        <section class="panel right">
+          <div>
+            <h2>So where is the saddle?</h2>
+            <p>A guitar has twenty-odd parts, and most of them have lovely old names. Take ours to pieces and learn every one.</p>
+            <p class="go"><a class="btn" href="./know-your-guitar.html">Take it apart</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="strum" id="strum" aria-labelledby="strum-h">
+      <div class="wrap strum-head">
+        <h2 id="strum-h">Go on, give it a strum</h2>
+        <p>Run across the strings. Pick a chord if you’re feeling brave.</p>
+      </div>
+      <canvas id="strings" aria-hidden="true"></canvas>
+      <div class="wrap chords">
+        <div role="group" aria-label="Chord" id="chords"></div>
+        <button class="btn light" id="strum-btn" type="button">Strum it for me</button>
+      </div>
+    </section>
+
+    <section class="shapes" id="shapes" aria-labelledby="shapes-h">
+      <div class="wrap shapes-head">
+        <h2 id="shapes-h">Six shapes, six voices</h2>
+        <p>The body decides how a guitar sounds and how it sits against you. We keep all six on the wall, so you can feel the difference in a minute.</p>
+      </div>
+      <ul class="rack" id="rack" tabindex="0" aria-label="Guitar body shapes"></ul>
+      <p class="wrap also">Also on the shelves: ukuleles, mandolins, violins, cajons, harmonicas, and more strings than we can count.</p>
+    </section>
+
+    <section class="workshop" id="workshop" aria-labelledby="work-h">
+      <img src="/img/bridge.webp" width="1050" height="1200" alt="Close view of the bridge, saddle and strings of an acoustic guitar" loading="lazy">
+      <div class="text">
+        <h2 id="work-h">Old guitars welcome</h2>
+        <p>Buzzing, stiff, or silent since college? Bring it in, wherever you bought it. We’ll look it over with you and tell you honestly what it needs.</p>
+        <dl>
+          <div><dt>Restring and clean</dt><dd>Fresh strings, an oiled fretboard and a proper polish.</dd></div>
+          <div><dt>Full setup</dt><dd>Neck, string height and tuning, brought back to where your hands want them.</dd></div>
+          <div><dt>Fret work</dt><dd>Levelled, rounded and smooth. No more sharp edges.</dd></div>
+          <div><dt>Repairs</dt><dd>Cracks, loose braces, lifting bridges and tired tuning pegs.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="first" aria-labelledby="first-h">
+      <div class="text">
+        <h2 id="first-h">Buying your first one?</h2>
+        <ol>
+          <li>Tell us three songs you love.</li>
+          <li>Play five guitars with your eyes closed.</li>
+          <li>Take home the one you miss when you put it back.</li>
+        </ol>
+        <p>That’s the whole method. It has never needed a spec sheet.</p>
+      </div>
+      <img src="/img/headstock.webp" width="1050" height="1200" alt="The {{shop.name}} headstock with its brass tuning pegs" loading="lazy">
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-h">
+      <div class="wrap">
+        <h2 id="visit-h">Come and play</h2>
+        <div class="cols">
+          <address>{{shop.street}}<br>{{shop.area}}</address>
+          <dl class="hours">
+            <div><dt>Tuesday to Friday</dt><dd>{{shop.weekdays}}</dd></div>
+            <div><dt>Saturday</dt><dd>{{shop.saturday}}</dd></div>
+            <div><dt>Sunday</dt><dd>{{shop.sunday}}</dd></div>
+            <div><dt>{{shop.closed}}</dt><dd>Closed, restringing</dd></div>
+          </dl>
+          <div class="talk">
+            <a class="btn" href="https://wa.me/{{shop.whatsapp}}">Message us on WhatsApp</a>
+            <a class="link" href="tel:{{shop.phoneLink}}">{{shop.phone}}</a>
+            <a class="link" href="mailto:{{shop.email}}">{{shop.email}}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="mark" href="./">{{shop.name}}</a>
+      <nav aria-label="Footer"><a href="#shapes">Guitars</a><a href="#workshop">Workshop</a><a href="./know-your-guitar.html">Know your guitar</a><a href="#visit">Visit</a></nav>
+      <small>{{shop.name}} is a made-up shop, created as a sample website.</small>
+    </div>
+  </footer>
+  <script type="module" src="/src/home.js"></script>
+</body>
+</html>

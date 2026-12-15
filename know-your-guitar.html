@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know your guitar | {{shop.name}}</title>
+  <meta name="description" content="Turn an acoustic guitar around in 3D, take it apart, and learn what every part is called and what it does.">
+  <meta name="theme-color" content="#f3d596">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/models/guitar.glb" as="fetch" crossorigin fetchpriority="low">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="learn">
+  <a class="skip" href="#glossary">Skip to the list of parts</a>
+  <header class="top">
+    <a class="mark" href="./">{{shop.name}}</a>
+    <nav aria-label="Main">
+      <a class="wide" href="./#shapes">Guitars</a>
+      <a class="wide" href="./#workshop">Workshop</a>
+      <a href="./know-your-guitar.html" aria-current="page">Know your guitar</a>
+      <a href="./#visit">Visit</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bench" id="bench" aria-labelledby="bench-h">
+      <div class="intro">
+        <h1 id="bench-h">Know your guitar</h1>
+        <p class="hint">Drag to turn it. Choose a part to see what it does.</p>
+      </div>
+      <div class="view" id="view">
+        <canvas id="guitar" aria-label="A 3D acoustic guitar you can turn" role="img"></canvas>
+        <svg id="lines" aria-hidden="true"></svg>
+        <div id="labels"></div>
+        <p class="tuning" id="tuning"><span>Tuning up</span><i></i></p>
+      </div>
+      <div class="zones" id="zones" role="group" aria-label="Area of the guitar">
+        <button type="button" data-zone="all" aria-pressed="true">Whole</button>
+        <button type="button" data-zone="head" aria-pressed="false">Head</button>
+        <button type="button" data-zone="neck" aria-pressed="false">Neck</button>
+        <button type="button" data-zone="body" aria-pressed="false">Body</button>
+      </div>
+      <div class="sheet" id="sheet" aria-live="polite">
+        <button type="button" class="close" id="close">See the whole guitar</button>
+        <h2 id="part-name">Start anywhere</h2>
+        <p id="part-text">Tap a dot on the guitar, or go through the parts one at a time.</p>
+        <p id="part-tip" class="tip"></p>
+        <div class="step"><button type="button" id="prev">Previous</button><button type="button" id="next">Next part</button></div>
+      </div>
+      <div class="tools">
+        <button type="button" id="apart" aria-pressed="false">Take it apart</button>
+        <button type="button" id="flip">Turn it over</button>
+        <button type="button" id="strum">Strum</button>
+      </div>
+    </section>
+
+    <section class="glossary" id="glossary" aria-labelledby="glos-h">
+      <div class="wrap">
+        <h2 id="glos-h">Every part, in plain words</h2>
+        <div id="parts"></div>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="try-h">
+      <div class="wrap closing">
+        <h2 id="try-h">Now come and hold one</h2>
+        <p>You know the names. The rest is easier with a guitar in your lap.</p>
+        <p class="go"><a class="btn" href="./#visit">Plan a visit</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="mark" href="./">{{shop.name}}</a>
+      <nav aria-label="Footer"><a href="./#shapes">Guitars</a><a href="./#workshop">Workshop</a><a href="./know-your-guitar.html">Know your guitar</a><a href="./#visit">Visit</a></nav>
+      <small>{{shop.name}} is a made-up shop, created as a sample website.</small>
+    </div>
+  </footer>
+  <script type="module" src="/src/learn.js"></script>
+</body>
+</html>
